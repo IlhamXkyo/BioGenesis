@@ -44,11 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (gestureBanner) {
                 gestureBanner.style.display = 'none';
             }
+            window.removeEventListener('pointerdown', unlockAudioGesture);
+            window.removeEventListener('keydown', unlockAudioGesture);
         }
     }
 
-    window.addEventListener('pointerdown', unlockAudioGesture, { once: false });
-    window.addEventListener('keydown', unlockAudioGesture, { once: false });
+    window.addEventListener('pointerdown', unlockAudioGesture);
+    window.addEventListener('keydown', unlockAudioGesture);
 
     // HUD Telemetry elements
     const statStatus = document.getElementById('stat-status');

@@ -365,3 +365,17 @@ input[type="range"] {
     background: rgba(0, 240, 255, 0.3);
     border-radius: 2px;
 }
+
+.stat-val {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hud-btn,
+    .tool-btn,
+    .preset-btn,
+    .sp-pill {
+        transition: none !important;
+        animation: none !important;
+    }
+}

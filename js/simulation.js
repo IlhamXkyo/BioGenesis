@@ -179,8 +179,13 @@ class ParticleSimulation {
     }
 
     spawnParticles(x, y, species = 0, count = 1, radius = 30) {
+        const MAX_PARTICLES = 6000;
+        const available = Math.max(0, MAX_PARTICLES - this.particles.length);
+        const spawnTotal = Math.min(count, available);
+        if (spawnTotal <= 0) return;
+
         const clampedSpecies = Math.max(0, Math.min(this.numSpecies - 1, species));
-        for (let k = 0; k < count; k++) {
+        for (let k = 0; k < spawnTotal; k++) {
             const angle = Math.random() * Math.PI * 2;
             const dist = Math.random() * radius;
             let px = x + Math.cos(angle) * dist;
@@ -250,10 +255,18 @@ class ParticleSimulation {
                         }
                     }
                 }
-                if (typeof parsed.rMin === 'number') this.rMin = parsed.rMin;
-                if (typeof parsed.rMax === 'number') this.setRMax(parsed.rMax);
-                if (typeof parsed.friction === 'number') this.friction = parsed.friction;
-                if (typeof parsed.forceFactor === 'number') this.forceFactor = parsed.forceFactor;
+                if (typeof parsed.rMin === 'number' && Number.isFinite(parsed.rMin)) {
+                    this.rMin = Math.max(4, Math.min(60, parsed.rMin));
+                }
+                if (typeof parsed.rMax === 'number' && Number.isFinite(parsed.rMax)) {
+                    this.setRMax(Math.max(Math.max(20, this.rMin + 4), Math.min(180, parsed.rMax)));
+                }
+                if (typeof parsed.friction === 'number' && Number.isFinite(parsed.friction)) {
+                    this.friction = Math.max(0.5, Math.min(0.99, parsed.friction));
+                }
+                if (typeof parsed.forceFactor === 'number' && Number.isFinite(parsed.forceFactor)) {
+                    this.forceFactor = Math.max(0.05, Math.min(2.0, parsed.forceFactor));
+                }
                 this.currentPreset = parsed.preset || 'custom';
                 return true;
             }

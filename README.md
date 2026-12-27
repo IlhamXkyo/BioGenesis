@@ -2,6 +2,8 @@
 
 An emergent artificial life and primordial particle chemistry sandbox built in JavaScript with HTML5 Canvas and procedural Web Audio API.
 
+Live demo: https://ilhamxkyo.github.io/BioGenesis/
+
 Particles interact through asymmetric pairwise distance-based force curves, resulting in emergent cellular structures, self-replicating clusters, predatory swarms, and organic membrane formations without hardcoded biological behavior.
 
 ## Features
